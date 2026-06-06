@@ -7,12 +7,14 @@ export const metadata = {
     "Book a free demo class or enquire about admissions at Students' Reliance, Puri. Call us at 098611 44498 or WhatsApp for instant response.",
 }
 
+const MAP_QUERY = "Best CBSE/ICSE Coaching Class In Puri , Class IV to X - Students' Reliance";
+
 const CONTACT_INFO = [
   {
     icon: '📍',
     title: 'Our Location',
     lines: ['RR3J+MR2, Puri', 'Odisha 752001'],
-    action: { label: 'Open in Maps', href: 'https://maps.google.com/?q=RR3J+MR2,+Puri,+Odisha+752001' },
+    action: { label: 'Open in Maps', href: `https://maps.google.com/?q=${encodeURIComponent(MAP_QUERY)}` },
     bg: 'bg-navy-50 border-navy-100',
     iconBg: 'bg-navy-700',
   },
@@ -152,7 +154,7 @@ export default function ContactPage() {
               <p className="text-slate-500 text-sm mb-5">{INSTITUTE.address}</p>
               <div className="flex flex-col sm:flex-row gap-3 justify-center">
                 <a
-                  href={`https://maps.google.com/?q=${encodeURIComponent(INSTITUTE.address)}`}
+                  href={`https://maps.google.com/?q=${encodeURIComponent(MAP_QUERY)}`}
                   target="_blank"
                   rel="noopener noreferrer"
                   className="inline-flex items-center gap-2 px-5 py-2.5 bg-navy-700 text-white rounded-xl text-sm font-bold hover:bg-navy-800 transition-colors shadow-md"
@@ -160,7 +162,7 @@ export default function ContactPage() {
                   Open in Google Maps ↗
                 </a>
                 <a
-                  href={`https://www.google.com/maps/dir/?api=1&destination=${encodeURIComponent(INSTITUTE.address)}`}
+                  href={`https://www.google.com/maps/dir/?api=1&destination=${encodeURIComponent(MAP_QUERY)}`}
                   target="_blank"
                   rel="noopener noreferrer"
                   className="inline-flex items-center gap-2 px-5 py-2.5 bg-white border-2 border-navy-700 text-navy-700 rounded-xl text-sm font-bold hover:bg-navy-700 hover:text-white transition-all"
